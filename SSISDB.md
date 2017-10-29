@@ -2,7 +2,7 @@
 
 Scripts related to SSIS and SSISDB operations analysis and maintenance.
 
-## [sp_ssisdb](sp_ssisdb.md)
+## [sp_ssisdb](sp_ssisdb)
 
 Stored procedure provides information about operations in ssisdb.
 It is a tool for easy (and advanced) analysis of what is going on on SSIS Server.
