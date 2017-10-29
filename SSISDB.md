@@ -1,0 +1,37 @@
+# SSISDB
+
+Scripts related to SSIS and SSISDB operations analysis and maintenance.
+
+## [sp_ssisdb](sp_ssisdb.md)
+
+Stored procedure provides information about operations in ssisdb.
+It is a tool for easy (and advanced) analysis of what is going on on SSIS Server.
+
+## [sp_SSISListEnvironment](sp_SSISListEnvironment.md)
+
+Stored procedure allows easy listing of environment variables and their values.
+Allows decryption of encrypted variable values.
+
+## [sp_SSISCloneEnvironment](sp_SSISCloneEnvironment.md)
+
+Stored procedure for cloning SSIS server variables from one environment to another.
+It supports generation of easily reusable scripts for replication of the SSIS Server variables among environments.
+
+## [sp_SSISCloneConfiguration](sp_SSISCloneConfiguration.md)
+
+Stored procedure cones SSIS project configuration from one project to another.
+Allows simple scripting of exiting configuration for easy transfer among environments or backup purposes.
+
+## [sp_SSISCloneProject](sp_SSISCloneProject.md)
+
+Stored procedure for cloning SSIS project(s) among folders and servers.
+Allows simple deployment of projects among servers through linked servers.
+
+## [sp_SSISMapEnvironment](sp_SSISMapEnvironment.md)
+
+Stored procedure maps Project/Object configuration parameters to corresponding Environment variables.
+Mapping is done on parameter and variable name as well as data type.
+
+## [sp_SSISResetConfiguration](sp_SSISResetConfiguration.md)
+
+Stored procedure allows easy reset of Project/Object/Parameter configuration values.
