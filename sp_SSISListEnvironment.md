@@ -10,7 +10,7 @@ Lists SSIS environment variables and allows seeing encrypted information.
 
 Parameter | Data Type | Description
 --- | --- | ---
-`@folder` | `(max)` | Comma separated list of environment folders. Supports [wildcards](#Wildcards).<br>Only variables from environment belonging to matched folder are listed
+`@folder` | `nvarchar(max)` | Comma separated list of environment folders. Supports [wildcards](#Wildcards).<br>Only variables from environment belonging to matched folder are listed
 `@environment` | `nvarchar(max)` | Comma separated lists of environments.  Support [wildcards](#Wildcards). <br>Only variables from environments matching provided list are returned.
 `@variables` | `nvarchar(max)`| Comma separated lists of environment variables to list. Supports [wildcards](#Wildcards).<br>Only variables matching provided pattern are returned
 `@value` | `nvarchar(max)` | Comma separated list of environment variable values. Supports [wildcards](#Wildcards).<br>Only variables wich value in string representaion matches provided pattern are listed.<br>Ideal when need to find all environments and variables using particular value. Eg. Updating to new password.
