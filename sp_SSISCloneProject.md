@@ -18,8 +18,8 @@ sp_SSISCloneProject parameters
 
 Parameter | Data Type | Description
 --- | --- | ---
-`@sourceFolder` | `nvarchar(max)` | Comma separated list of source folders. Supports [wildcards](#Wildcards)
-`@sourceProject` | `nvarchar(max)` | Comma separated list of source project names. Support [wildcards](#Wildcards)
+`@sourceFolder` | `nvarchar(max)` | Comma separated list of source folders. Supports [wildcards](#wildcards)
+`@sourceProject` | `nvarchar(max)` | Comma separated list of source project names. Support [wildcards](#wildcards)
 `@destinationFolder` | `nvarchar(128)` | Destination folder name.<br>`%` wildcard in the destination folder behaves differently than in `@sourceFolder` parameter<br>Each occurrence of the % wildcard is replaced by corresponding source folder name.<br>Default value `%` means the destination folder name is the same as source.<br>Wildcard can be utilized to prefix or suffix source folder names when cloning
 `@deployToExisting` | `bit` | Specifies whether to deploy new version to existing projects.<br>When enabled then if destination project with the same name already exists, then a new version is deployed to that project.<br>When not enabled, then an error is raised if the project with the same name exists in destination
 `@autoCreateFolders` | `bit` | Specifies whether auto-create non existing folders.<br>When enabled, destination non-existing folders are automatically created.<br>When not enabled an error is printed in case destination folder does not exists. Default is 0.

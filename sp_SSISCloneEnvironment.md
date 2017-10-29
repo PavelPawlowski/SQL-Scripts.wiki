@@ -16,19 +16,19 @@ sp_SSISCloneEnvironment parameters
 
 Parameter | Data Type | Descriptin
 --- | --- | ---
-`@folder` | `nvarchar(max)` | Comma separated list of environment folders. Supports [wildcards](#Wildcards)<br>Variables from envrionmetns in matching folders will be scripted
-`@environment` | `nvarchar(max)` | Comma separated lists of environments.  support [wildcards](#Wildcards)<br>Variables from all environment matching the condition will be scripbed.
-`@variables` | `nvarchar(max)` | Comma separated lists of environment varaibles to script. Supports [wildcards](#Wildcards)<br>Only variables which name is matching pattern are scripted
-`@destinationFolder` | `nvarchar(128)` | Pattern for naming Desnation Folder. `%` in the destinaton folder name is replaced by the name of the source folder.<br>Allows easy clonning of multiple folders by prefixing or suffixing the `%` patttern.<br>It sets the default value for the script
-`@destinationEnvironment` | `nvarchar(128)` | Pattern for naming destination Environment. `%` in the destination environment name is rpelaced by the source environment name.<br>Allows easy clonning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
+`@folder` | `nvarchar(max)` | Comma separated list of environment folders. Supports [wildcards](#wildcards)<br>Variables from environments in matching folders will be scripted
+`@environment` | `nvarchar(max)` | Comma separated lists of environments.  support [wildcards](#wildcards)<br>Variables from all environment matching the condition will be scripted.
+`@variables` | `nvarchar(max)` | Comma separated lists of environment variables to script. Supports [wildcards](#wildcards)<br>Only variables which name is matching pattern are scripted
+`@destinationFolder` | `nvarchar(128)` | Pattern for naming Destination Folder. `%` in the destination folder name is replaced by the name of the source folder.<br>Allows easy cloning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
+`@destinationEnvironment` | `nvarchar(128)` | Pattern for naming destination Environment. `%` in the destination environment name is replaced by the source environment name.<br>Allows easy clonning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
 `@autoCreate` | `bit` | Specifies whether the destination Folder/Environment should be auto-created if not exists.<br>It sets default value for the script
-`@overwrite` | `bit` |Specifries whether destination environment variables should beoverwriten.<br> sets default for the script
+`@overwrite` | `bit` |Specifies whether destination environment variables should be overwriten.<br> sets default for the script
 
 ## Wildcards
 
 Wildcards are standard wildcards `[%]` and `[_]` for the LIKE statement
 
-Entries prefixed with `[-]` (minus) symbol are excluded form results and have priority over the non excluding 
+Entries prefixed with `[-]` (minus) symbol are excluded form results and have priority over the non excluding.
 
 ## Samples
 

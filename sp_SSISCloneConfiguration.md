@@ -14,10 +14,10 @@ sp_SSISCloneConfiguration parameters
 
 Parameter | Data Type | Description
 --- | --- | ---
-`@folder` | `nvarchar(max)` | Comma separated list of project folders to script configurations. Supports [wildcards](#Wildcards)<br>Configurations for projects in matching folders will be scripted
-`@project` | `nvarchar(max)` | Comma separated list of projects to script configurations. Support [wildcards](#Wildcards)<br>Configurations for matching projects will be scripted
-`@object` | `nvarchar(max)` | Comma separated list of source objects which parameter configuration should be cloned. Supports [wildcards](#Wildcards).<br>Configurations for matching objects will be scripted.
-`@parameter` | `nvarchar(max)` | Comma separated list of parameter names which configuration should be cloned. Supports [wildcards](#Wildcards).<br>Configurations for matching paramters will be scripted.
+`@folder` | `nvarchar(max)` | Comma separated list of project folders to script configurations. Supports [wildcards](#wildcards)<br>Configurations for projects in matching folders will be scripted
+`@project` | `nvarchar(max)` | Comma separated list of projects to script configurations. Support [wildcards](#wildcards)<br>Configurations for matching projects will be scripted
+`@object` | `nvarchar(max)` | Comma separated list of source objects which parameter configuration should be cloned. Supports [wildcards](#wildcards).<br>Configurations for matching objects will be scripted.
+`@parameter` | `nvarchar(max)` | Comma separated list of parameter names which configuration should be cloned. Supports [wildcards](#wildcards).<br>Configurations for matching paramters will be scripted.
 `@destinationFolder` | `nvarchar(128)` | Pattern for naming Destination Folder. `%` in the destinaton folder name is replaced by the name of the source folder.<br>Allows easy cloning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script.
 `@destinationProject` | `nvarchar(128)` | Pattern for naming destination Project. `%` in the destination project name is replaced by the source project name.<br>Allows easy cloning of multiple project configurations by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
 `@decryptSensitive` | `bit` | Specifies whether sensitive data should be decrypted

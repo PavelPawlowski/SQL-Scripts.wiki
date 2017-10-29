@@ -2,7 +2,7 @@
 
 Searches databases and server objects for specified string
 
-# Usage
+## Usage
 
 ```SQL
 sp_find parameters
@@ -13,8 +13,8 @@ sp_find parameters
 Parameter | Data Type | Def. Value | Description
 --- | --- | --- | ---
 `@searchString` | `nvarchar(max)` | `NULL` | String to search for. Supports wildcars within the string. To search for substring include wildcards like `'%searchString%'`
-[`@objectTypes`](#objectTypes)| `nvarchar(max)` | `N'DATABASE'` | Comma separated list of Object Types to search
-`@databaseName` | `nvarchar(max)` | `NULL` |  Comma separated list of databases to search. NULL means current database.<br>Supports [wildcards](#Wildcards).
+[`@objectTypes`](#objecttypes)| `nvarchar(max)` | `N'DATABASE'` | Comma separated list of Object Types to search
+`@databaseName` | `nvarchar(max)` | `NULL` |  Comma separated list of databases to search. NULL means current database.<br>Supports [wildcards](#wildcards).
 `@searchInDefinition` | `bit` | `1` | Specifies whether to search in object definitions. If disabled, then only object names are being searched
 `@caseSensitive` | `bit` | `0` | Specifies whether a Case Sensitive search should be done
 
@@ -22,7 +22,7 @@ To search through system objects, the system object types has to be explicitly s
 
 ## `@objectTypes`
 
-Allowed Object Type              | [Scope](#Search-Scopes)        | Desccription                                              | Definition search scope
+Allowed Object Type              | [Scope](#search-scopes)        | Desccription                                              | Definition search scope
 ---                              | ----         | ---                                                       | ---
 `DATABASE                           ` | N + D | Any database scoped object                                    | Depends on concrete object type
 `SERVER                             ` | N + D | Any Server Scoped object                                      | Depends on concrete object type
