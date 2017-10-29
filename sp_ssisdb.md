@@ -35,6 +35,8 @@ It is a tool for easy (and advanced) analysis of what is going on on SSIS Server
 
 `@msg_filter nvarchar(max) = NULL`  --Comma separated list of message LIKE filters. Used only for detailed results filtering
 
+---
+
 ## **`@op`** `nvarchar(max) = NULL`
 
 Space or comma separated list of operations parameters. Specifies operations, filtering and grouping of results produced by the stored procedure.
@@ -71,3 +73,18 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `EXECUTION_MESSAGES(EM)iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 `EXECUTION_DATA_STATISTICS(EDS)iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 `EXECUTION_COMPONENT_PHASES(ECP)iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+---
+## LIKE Filters
+
+LIKE filters allow passing comma separated list of filters.
+Filter supports LIKE wildcards `%` and `_`.
+
+Filter can be prefixed with `[-]` (minus symbol). In that case it means that matching results should be excluded. This has precedence.
+
+### Samples:
+Like Sample | Description
+--- | ---
+`SC%,%IT` | Specifies that all matches starting with "SC" or ending with "IT" will be returned
+`%SAP%` | Specifies that all matches containing "SAP" will be returned
+`SC%,-%SAP%` | Specifies that all matches starting with "SC" but not containing "SAP" will be returned
+`%,-%OnPost%` | Specifies that all matches except those containing "OnPost" will be returned
