@@ -7,31 +7,31 @@ Scripts related to SSIS and SSISDB operations analysis and maintenance.
 Stored procedure provides information about operations in ssisdb.
 It is a tool for easy (and advanced) analysis of what is going on on SSIS Server.
 
-## [sp_SSISListEnvironment](sp_SSISListEnvironment.md)
+## [sp_SSISListEnvironment](sp_SSISListEnvironment)
 
 Stored procedure allows easy listing of environment variables and their values.
 Allows decryption of encrypted variable values.
 
-## [sp_SSISCloneEnvironment](sp_SSISCloneEnvironment.md)
+## [sp_SSISCloneEnvironment](sp_SSISCloneEnvironment)
 
 Stored procedure for cloning SSIS server variables from one environment to another.
 It supports generation of easily reusable scripts for replication of the SSIS Server variables among environments.
 
-## [sp_SSISCloneConfiguration](sp_SSISCloneConfiguration.md)
+## [sp_SSISCloneConfiguration](sp_SSISCloneConfiguration)
 
 Stored procedure cones SSIS project configuration from one project to another.
 Allows simple scripting of exiting configuration for easy transfer among environments or backup purposes.
 
-## [sp_SSISCloneProject](sp_SSISCloneProject.md)
+## [sp_SSISCloneProject](sp_SSISCloneProject)
 
 Stored procedure for cloning SSIS project(s) among folders and servers.
 Allows simple deployment of projects among servers through linked servers.
 
-## [sp_SSISMapEnvironment](sp_SSISMapEnvironment.md)
+## [sp_SSISMapEnvironment](sp_SSISMapEnvironment)
 
 Stored procedure maps Project/Object configuration parameters to corresponding Environment variables.
 Mapping is done on parameter and variable name as well as data type.
 
-## [sp_SSISResetConfiguration](sp_SSISResetConfiguration.md)
+## [sp_SSISResetConfiguration](sp_SSISResetConfiguration)
 
 Stored procedure allows easy reset of Project/Object/Parameter configuration values.
