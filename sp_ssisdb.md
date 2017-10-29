@@ -12,18 +12,18 @@ It is a tool for easy (and advanced) analysis of what is going on on SSIS Server
 Parameter | Description
 --- | ---
 [`@op`](#op-nvarcharmax--null) | Operator parameter - universal operator for setting large range of conditions and filters
-`@status` | Comma separated list of execution statuses to return. Default NULL means all. See below for more details. Supports [LIKE filters](#like-filters).
-`@folder` | Comma separated list of folder filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
-`@project` | Comma separated list of project filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
-`@package` | Comma separated list of package filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
-`@msg_type` | Comma separated list of Message types. When not provided, then for in row data a default combination of `ERROR`, `TASK_FAILED` is being used.
-`@event_filter` | Comma separated list of event [LIKE filters](#like-filters). Used only for detailed results filtering
-`@phase_filter` | Comma separated list of phase [LIKE filters](#like-filters). Used only for detailed results filtering
-`@task_filter` | Comma separated list of task [LIKE filters](#like-filters). Used only for detailed results filtering
-`@subcomponent_filter` | Comma separated list of sub-component [LIKE filters](#like-filters). Used only for detailed results filtering.
-`@package_path` | Comma separated list of package_path [LIKE filters](#like-filters). Used only for detailed results filtering
-`@execution_path` | Comma separated list of execution_path [LIKE filters](#like-filters). Used only for detailed results filtering
-`@msg_filter` | Comma separated list of message [LIKE filters](#like-filters). Used only for detailed results filtering
+[`@status`](#status---execution-statuses) | Comma separated list of execution statuses to return. Default NULL means all. See below for more details. Supports [LIKE filters](#like-filters).
+[`@folder`](#folder) | Comma separated list of folder filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
+[`@project`](#project) | Comma separated list of project filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
+[`@package`](#package) | Comma separated list of package filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
+[`@msg_type`](#msg_type---message-types) | Comma separated list of Message types. When not provided, then for in row data a default combination of `ERROR`, `TASK_FAILED` is being used.
+[`@event_filter`](#event_filter) | Comma separated list of event [LIKE filters](#like-filters). Used only for detailed results filtering
+[`@phase_filter`](#phase_filter) | Comma separated list of phase [LIKE filters](#like-filters). Used only for detailed results filtering
+[`@task_filter`](#task_filter) | Comma separated list of task [LIKE filters](#like-filters). Used only for detailed results filtering
+[`@subcomponent_filter`](#subcomponent_filter) | Comma separated list of sub-component [LIKE filters](#like-filters). Used only for detailed results filtering.
+[`@package_path`](#package_path) | Comma separated list of package_path [LIKE filters](#like-filters). Used only for detailed results filtering
+[`@execution_path`](#execution_path) | Comma separated list of execution_path [LIKE filters](#like-filters). Used only for detailed results filtering
+[`@msg_filter`](#msg_filter) | Comma separated list of message [LIKE filters](#like-filters). Used only for detailed results filtering
 
 ---
 
@@ -154,14 +154,14 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 ## `@phase_filter`
 
-Used only for detailed results filtering in `VERBOS`E mode.
+Used only for detailed results filtering in `VERBOSE` mode.
 Comma separated list of phase filters. Only execution component phases which name is matching the filter are returned.
 `EXECUTION_COMPONENT_PHASES(`**`ECP`**`)iiiii` has to be active for the filter to take effect.
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
 
-## `task_filter`
+## `@task_filter`
 
-Used only for detailed results filtering in VERBOSE mode.
+Used only for detailed results filtering in `VERBOSE` mode.
 
 Comma separated lists of task filters. Only events, phases and messages for tasks which name is matching the filter are returned.
 
@@ -169,15 +169,15 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 ## `@subcomponent_filter`
 
-Used only for detailed results filtering in VERBOSE mode.
+Used only for detailed results filtering in `VERBOSE` mode.
 
-Comma separated list of sub-component filters. Only messages for subcomponents which name is matching the filter are returned.
+Comma separated list of sub-component filters. Only messages for sub-components which name is matching the filter are returned.
 
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
 
 ## `@package_path`
 
-Used only for detailed results filtering in VERBOSE mode.
+Used only for detailed results filtering in `VERBOSE` mode.
 
 Comma separated list of package paths. Only executable statistics and messages, execution component phases and execution data statistics which match the `@package_path` filter are returned.
 
@@ -185,9 +185,17 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 ## `@execution_path`
 
-Used only for detailed results filtering in VERBOSE mode.
+Used only for detailed results filtering in `VERBOSE` mode.
 
 Comma separated list of package paths.Only executable statistics and messages, execution component phases and execution data statistics which match the `@execution_path` filter are returned.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `@msg_filter`
+
+Used only for detailed results filtering in `VERBOSE` mode.
+
+Comma separated list of filters which are applied on the message body.
 
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
 
