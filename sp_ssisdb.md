@@ -9,31 +9,19 @@ It is a tool for easy (and advanced) analysis of what is going on on SSIS Server
 
 ## Parameters
 
-`@op nvarchar(max) = NULL`  --Operator parameter - universal operator for setting large range of conditions and filters
-
-`@status nvarchar(MAX) = NULL`  --Comma separated list of execution statuses to return. Default NULL means all. See below for more details
-
-`@folder nvarchar(max) = NULL`  --Comma separated list of folder filters. Default NULL means no filtering. See below for more details
-
-`@project nvarchar(max) = NULL`  --Comma separated list of project filters. Default NULL means no filtering. See below for more details
-
-`@package nvarchar(max) = NULL`  --Comma separated list of package filters. Default NULL means no filtering. See below for more details
-
-`@msg_type nvarchar(max) = NULL`  --Comma separated list of Message types. When not provided, then for in row data a default combination of ERROR,TASK_FAILED is being used.
-
-`@event_filter nvarchar(max) = NULL`  --Comma separated list of event LIKE filters. Used only for detailed results filtering
-
-`@phase_filter nvarchar(max) = NULL`  --Comma separated list of phase LIKE filters. Used only for detailed results filtering
-
-`@task_filter nvarchar(max) = NULL`  --Comma separated list of task LIKE filters. Used only for detailed results filtering
-
-`@subcomponent_filter nvarchar(max) = NULL`  --Comma separated list of sub-component LIKE filters. Used only for detailed results filtering.
-
-`@package_path nvarchar(max) = NULL`  --Comma separated list of package_path LIKE filters. Used only for detailed results filtering
-
-`@execution_path nvarchar(max)  = NULL`  --Comma separated list of execution_path LIKE filters. Used only for detailed results filtering
-
-`@msg_filter nvarchar(max) = NULL`  --Comma separated list of message LIKE filters. Used only for detailed results filtering
+* `@op nvarchar(max) = NULL` - Operator parameter - universal operator for setting large range of conditions and filters
+* `@status nvarchar(MAX) = NULL` - Comma separated list of execution statuses to return. Default NULL means all. See below for more details
+* `@folder nvarchar(max) = NULL` - Comma separated list of folder filters. Default NULL means no filtering. See below for more details
+* `@project nvarchar(max) = NULL`  --Comma separated list of project filters. Default NULL means no filtering. See below for more details
+* `@package nvarchar(max) = NULL`  --Comma separated list of package filters. Default NULL means no filtering. See below for more details
+* `@msg_type nvarchar(max) = NULL` - Comma separated list of Message types. When not provided, then for in row data a default combination of ERROR,TASK_FAILED is being used.
+* `@event_filter nvarchar(max) = NULL` - Comma separated list of event LIKE filters. Used only for detailed results filtering
+* `@phase_filter nvarchar(max) = NULL` - Comma separated list of phase LIKE filters. Used only for detailed results filtering
+* `@task_filter nvarchar(max) = NULL` - Comma separated list of task LIKE filters. Used only for detailed results filtering
+* `@subcomponent_filter nvarchar(max) = NULL` - Comma separated list of sub-component LIKE filters. Used only for detailed results filtering.
+* `@package_path nvarchar(max) = NULL` - Comma separated list of package_path LIKE filters. Used only for detailed results filtering
+* `@execution_path nvarchar(max)  = NULL` - Comma separated list of execution_path LIKE filters. Used only for detailed results filtering
+* `@msg_filter nvarchar(max) = NULL` - Comma separated list of message LIKE filters. Used only for detailed results filtering
 
 ---
 
@@ -81,10 +69,11 @@ Filter supports LIKE wildcards `%` and `_`.
 
 Filter can be prefixed with `[-]` (minus symbol). In that case it means that matching results should be excluded. This has precedence.
 
-### Samples:
-Like Sample | Description
---- | ---
-`SC%,%IT` | Specifies that all matches starting with "SC" or ending with "IT" will be returned
-`%SAP%` | Specifies that all matches containing "SAP" will be returned
-`SC%,-%SAP%` | Specifies that all matches starting with "SC" but not containing "SAP" will be returned
-`%,-%OnPost%` | Specifies that all matches except those containing "OnPost" will be returned
+### Samples
+
+LIKE Sample         | Description
+--------------------| -----------------------
+`SC%,%IT`           | Specifies that all matches starting with "SC" or ending with "IT" will be returned
+`%SAP%`             | Specifies that all matches containing "SAP" will be returned
+`SC%,-%SAP%`        | Specifies that all matches starting with "SC" but not containing "SAP" will be returned
+`%,-%OnPost%`       | Specifies that all matches except those containing "OnPost" will be returned
