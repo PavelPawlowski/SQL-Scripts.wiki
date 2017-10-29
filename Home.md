@@ -5,18 +5,18 @@ In this repository you will find scripts which significantly simplifies your lif
 
 Scripts are divided into multiple folders depending on their focus.
 
-## [SSISDB](SSISDB.md)
+## [SSISDB](SSISDB)
 
 Scripts related to SSIS and SSISDB.
 
-## [Searching](Searching.md)
+## [Searching](Searching)
 
 Scripts simplifying searching.
 
-## [Rights Management](RightsManagement.md)
+## [Rights Management](RightsManagement)
 
 Scripts simplifying user rights management in SQL Server.
 
-## [msdb](msdb.md)
+## [msdb](msdb)
 
 Stored procedures related to msdb system database.
