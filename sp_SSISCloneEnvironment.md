@@ -1,0 +1,66 @@
+# sp_SSISCloneEnvironment
+
+Generates script for clonning  SSIS environment variables.
+
+Multiple environments from multiple folders can be scripted at a time.
+
+Variables can be filtered by names as well as values.
+
+## Usage
+
+```SQL
+sp_SSISCloneEnvironment parameters
+```
+
+## Parameters
+
+Parameter | Data Type | Descriptin
+--- | --- | ---
+`@folder` | `nvarchar(max)` | Comma separated list of environment folders. Supports [wildcards](#Wildcards)<br>Variables from envrionmetns in matching folders will be scripted
+`@environment` | `nvarchar(max)` | Comma separated lists of environments.  support [wildcards](#Wildcards)<br>Variables from all environment matching the condition will be scripbed.
+`@variables` | `nvarchar(max)` | Comma separated lists of environment varaibles to script. Supports [wildcards](#Wildcards)<br>Only variables which name is matching pattern are scripted
+`@destinationFolder` | `nvarchar(128)` | Pattern for naming Desnation Folder. `%` in the destinaton folder name is replaced by the name of the source folder.<br>Allows easy clonning of multiple folders by prefixing or suffixing the `%` patttern.<br>It sets the default value for the script
+`@destinationEnvironment` | `nvarchar(128)` | Pattern for naming destination Environment. `%` in the destination environment name is rpelaced by the source environment name.<br>Allows easy clonning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
+`@autoCreate` | `bit` | Specifies whether the destination Folder/Environment should be auto-created if not exists.<br>It sets default value for the script
+`@overwrite` | `bit` |Specifries whether destination environment variables should beoverwriten.<br> sets default for the script
+
+## Wildcards
+
+Wildcards are standard wildcards `[%]` and `[_]` for the LIKE statement
+
+Entries prefixed with `[-]` (minus) symbol are excluded form results and have priority over the non excluding 
+
+## Samples
+
+Clone all environments and its variables from folders starting with `'TEST'` or `'DEV'` but exclude all folder names ending with 'Backup'
+
+```SQL
+sp_SSISCloneEnvironment @folder = N'TEST%,DEV%,-%Backup' 
+```
+
+Clone variables from all folders and envrionments which name starts with OLEDB_ and ends with _Password and containing value "AAA" or "BBB"
+
+```SQL
+sp_SSISClonenvironment
+    @folder         = '%'
+    ,@environment   = '%'
+    ,@variables     = 'OLEDB_%_Password'
+    ,@value         = 'AAA,BBB'
+```    
+
+Clone all Environmens and variables from all folders starting with `'DEV_'`. Destination folders will contain suffix `'_Copy'` and Environments will be prefixed by `'Clone_'`
+
+Sensitive information will be decrypted into the script. Destination Folders and Environment will be automatically created if they do not exits.
+
+In case variable in destination environment already exists its value will be overwritten
+
+```SQL
+sp_SSISCloneEnvironment
+    @folder                     = 'DEV_%'
+    ,@environment               = '%'
+    ,@destinationFolder         = '%_Copy'
+    ,@destinationEnvironment    = 'Clone_%'
+    ,@autoCreate                = 1
+    ,@owerwrite                 = 1
+    ,@decryptSensitive          = 1
+```
