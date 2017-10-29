@@ -35,34 +35,34 @@ Operator | Description
 ------------------------- | ----------
 `?` | Print this help
 `iiiiiiiiiiiiii` | (integer values) Specifies range of execution_id(s) to return basic information. If single integer is provided, than executions starting with that id will be returned. In case of multiple integers, range between minimum and maximum id is returned.
-`(`**`L`**`)ASTiiiii` | Optional Keyword which modifies output only to LAST iiiii records. The LAST records are returned per group. If `iiiii` is not provided then then last 1 execution is returned. If Keyword is missing the default LAST 100 records are retrieved
+`(L)ASTiiiii` | Optional Keyword which modifies output only to LAST iiiii records. The LAST records are returned per group. If `iiiii` is not provided then then last 1 execution is returned. If Keyword is missing the default LAST 100 records are retrieved
 Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then executions since that Date/Time are returned. If multiple Date/Time values are provided then executions between MIN and MAX values are returned.<br><ul><li>If only time is provided then the time is interpreted as Time of current day</li><li>If only date is provided then it is interpreted as midnight of that day (`yyyy-mm-ddT00:00:00`)</li><li>When Date/Time is passed then time is separated by `T` from date. In that case hours have to be provided as two digits.</ul>
-`START_TIME (`**`ST`**`)[_A\|_ASC]` |  Use Start Time for searching (By Default Create Time is used). Optional `[_A]` or `[_ASC]` modifier can be used to use Ascending Sorting. Default is Descending.
-`END_TIME (`**`ET`**`)[_A\|_ASC]` | Use End Time for searching (By Default Create Time is used). Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
-`CREATE_TIME (`**`CT`**`)[_A\|_ASC]` | Use Create Time for searching. This is the default. Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
+`START_TIME (ST)[_A\|_ASC]` |  Use Start Time for searching (By Default Create Time is used). Optional `[_A]` or `[_ASC]` modifier can be used to use Ascending Sorting. Default is Descending.
+`END_TIME (ET)[_A\|_ASC]` | Use End Time for searching (By Default Create Time is used). Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
+`CREATE_TIME (CT)[_A\|_ASC]` | Use Create Time for searching. This is the default. Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
 `>\|>=\|<\|<=\|=dddddd` | Duration Specifier. If provided then only operations with duration corresponding to the specifier are returned. Multiple specifiers are combined with AND. If multiple durations are specified for the same specifier, MAX duration is used for `[>]` and `[>=]` and and MIN duration for `[<]`, `[<=]`, `[=]`. <br><br> **`dddddd`** - Specifies duration in one of below allowed formats: <ul><li>`hh:MM[:ss[.fff]]` - If only time is specified, it represents duration in hours, minutes, seconds and fraction of second.</li><li>`iiidhh:MM[:ss[.fff]]` - if `iii` followed by `d` specifies number of days. Followed by optional time in hour, minutes, seconds and fraction of seconds.</li></ul>
-`FOLDER (`**`FLD`**`)` | Optional keyword which specifies the result will be grouped by FOLDER. Number of last records is per folder.
-`(`**`P`**`)ROJECT` | Optional keyword which specifies the result will be grouped by FOLDER, PROJECT. Number of last records is per project
-`(`**`E`**`)XECUTABLE` | Optional keyword which specifies the result will be grouped by FOLDER, PROJET, EXECUTABLE. Number of last records is per EXECUTABLE
-`MA(`**`X`**`)iiiii` | Optional keyword which specifies that when the LAST rows are returned per FOLDER, PROJECT, EXECUTABLE, then maximum of LAST `iiiii` rows will be retrieved and those grouped and returned as per above specification
-`DECRYPT_SENSITIVE (`**`DS`**`)` | Decrypt sensitive information. If specified, sensitive execution parameters will be decrypted and the values provided
-`AGENT_REFERENCES (`**`AGR`**`)` | Include information about Agent Jobs referencing the packages (Slow-downs the retrieval). Runs in caller context. Caller must have permissions to msdb.
-`AGENT_JOB (`**`AGT`**`)` | If available, Retrieve information about agent Job which started the execution. (Slow-down the retrieval). Runs in caller context. Caller must have permissions to msdb.
-`(`**`V`**`)ERBOSEiiiiii` | Used to pass execution ID for which detailed overview should be provided. it has priority over the overview ranges. In case multiple integer numbers are provided, it produces verbose information for the maximum integer provided. If verbose is specified without any integer number, then verbose information is provided for the last operation.
-`(`**`R`**`)UNNING` | Filter Modifier applies RUNNING `@status` filter
-`(`**`S`**`)UCCESS` | Filter Modifier applie SUCCESS `@statu`s` filter
-`(`**`F`**`)AILURE` | Filter modifier applies FAILURE `@status` filter
-`(`**`C`**`)ANCELLED` | Filter modifier applies CANCELLED `@status` filter
-`(`**`U`**`)NEXPECTED` | Filter modifier applies UNEXPECTED `@status` filter
-`CREATED(`**`TD`**`)` | Filter modifier applies CREATED `@status` filter
-`(`**`P`**`)ENDING` | Filter modifier applies PENDING `@status` filter
-`STOPPIN(`**`G`**`)` | Filter modifier applies STOPPING `@status` filter
-`COMPLETED (`**`CD`**`)` | Filter modifier applies COMPLETED `@status` filter
-`EXECUTED_PACKAGES (`**`EP`**`)` | Include information about executed packages per result in the overview list. (Slow-downs the retrieval)
-`EXECUTABLE_STATISTICS(`**`ES`**`)iiiii` | Include executable statistics in the details verbose output. `iiiii` specifies max number of rows. If not provided then default 1000 rows are returned. `iiiii <0` = All rows are returned and is the same as not including the `iiiii` part.
-`EXECUTION_MESSAGES(`**`EM`**`)iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
-`EXECUTION_DATA_STATISTICS(`**`EDS`**`)iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
-`EXECUTION_COMPONENT_PHASES(`**`ECP`**`)iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+`FOLDER (FLD)` | Optional keyword which specifies the result will be grouped by FOLDER. Number of last records is per folder.
+`(P)ROJECT` | Optional keyword which specifies the result will be grouped by FOLDER, PROJECT. Number of last records is per project
+`(E)XECUTABLE` | Optional keyword which specifies the result will be grouped by FOLDER, PROJET, EXECUTABLE. Number of last records is per EXECUTABLE
+`MA(X)iiiii` | Optional keyword which specifies that when the LAST rows are returned per FOLDER, PROJECT, EXECUTABLE, then maximum of LAST `iiiii` rows will be retrieved and those grouped and returned as per above specification
+`DECRYPT_SENSITIVE (DS)` | Decrypt sensitive information. If specified, sensitive execution parameters will be decrypted and the values provided
+`AGENT_REFERENCES (AGR)` | Include information about Agent Jobs referencing the packages (Slow-downs the retrieval). Runs in caller context. Caller must have permissions to msdb.
+`AGENT_JOB (AGT)` | If available, Retrieve information about agent Job which started the execution. (Slow-down the retrieval). Runs in caller context. Caller must have permissions to msdb.
+`(V)ERBOSEiiiiii` | Used to pass execution ID for which detailed overview should be provided. it has priority over the overview ranges. In case multiple integer numbers are provided, it produces verbose information for the maximum integer provided. If verbose is specified without any integer number, then verbose information is provided for the last operation.
+`(R)UNNING` | Filter Modifier applies RUNNING `@status` filter
+`(S)UCCESS` | Filter Modifier applie SUCCESS `@statu`s` filter
+`(F)AILURE` | Filter modifier applies FAILURE `@status` filter
+`(C)ANCELLED` | Filter modifier applies CANCELLED `@status` filter
+`(U)NEXPECTED` | Filter modifier applies UNEXPECTED `@status` filter
+`CREATED(TD)` | Filter modifier applies CREATED `@status` filter
+`(P)ENDING` | Filter modifier applies PENDING `@status` filter
+`STOPPIN(G)` | Filter modifier applies STOPPING `@status` filter
+`COMPLETED (CD)` | Filter modifier applies COMPLETED `@status` filter
+`EXECUTED_PACKAGES (EP)` | Include information about executed packages per result in the overview list. (Slow-downs the retrieval)
+`EXECUTABLE_STATISTICS(ES)iiiii` | Include executable statistics in the details verbose output. `iiiii` specifies max number of rows. If not provided then default 1000 rows are returned. `iiiii <0` = All rows are returned and is the same as not including the `iiiii` part.
+`EXECUTION_MESSAGES(EM)iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+`EXECUTION_DATA_STATISTICS(EDS)iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+`EXECUTION_COMPONENT_PHASES(ECP)iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 
 ### `@op` samples
 
@@ -88,15 +88,15 @@ Below list of execution statuses are available for filter:
 
 Status Filter | Description
 --- | ---
-`CREATED(`**`TD`**`)` | Operation was created but not executed yet
-`(`**`R`**`)UNNING` | Operation is running
-`(`**`S`**`)UCCESS` | Operation ended successfully
-`(`**`F`**`)FAILED` | Operation execution failed
-`(`**`C`**`)CANCELLED` | Operation execution was cancelled
-`(`**`P`**`)ENDING` | Operation was set for exectuion, but he execution is stil pending
-`(`**`U`**`)NEXPECTED` | Operetion edend unexpectedly
-`STOPPIN(`**`G`**`)` | Operation is in process of stpping
-`COMPLETED(`**`CD`**`)` | Operation was completed
+`CREATED(TD)` | Operation was created but not executed yet
+`(R)UNNING` | Operation is running
+`(S)UCCESS` | Operation ended successfully
+`(F)FAILED` | Operation execution failed
+`(C)CANCELLED` | Operation execution was cancelled
+`(P)ENDING` | Operation was set for exectuion, but he execution is stil pending
+`(U)NEXPECTED` | Operetion edend unexpectedly
+`STOPPIN(G)` | Operation is in process of stpping
+`COMPLETED(CD)` | Operation was completed
 
 ## `@msg_type` - Message Types
 
@@ -104,23 +104,23 @@ Below message filters are supported. By default `ERROR` and `TASK_FAILED` messag
 
 Message Filter | Description
 --- | ---
-`(`**`E`**`)  ERROR` | error message
-`(`**`W`**`)  WARNING` | warning message
-`(`**`F`**`)  TASK_FAILED` | task failed message
-`(`**`I`**`)  INFORMATION` | information message
-`(`**`PV`**`) PRE_VALIDATE` | Pre validate message
-`(`**`TV`**`) POST_VALIDATE` | Post validate message
-`(`**`PE`**`) PRE_EXECUTE` | pre-execute message
-`(`**`TV`**`) POST_EXECUTE` | post-execute message
-`(`**`P`**`)  PROGRESS` | progress message
-`(`**`SC`**`) STATUS_CHANGE` | status change message
-`(`**`QC`**`) QUERY_CANCEL` | query cancel message
-`(`**`D`**`)  DIAGNOSTICS` | diagnostics message
-`(`**`C`**`)  CUSTOM` | custom message
-`(`**`DE`**`) DIAGNOSTICS_EX` | extended diagnostics message (Fired when a child package is being executed. Message contains XML with parameters passed to child package)
-`(`**`ND`**`) NON_DIAGNOSTIS` | non diagnostics message
-`(`**`VC`**`) VARIABLE_VALUE_CHANGE` | variable value change message
-`(`**`U`**`)  UNKNOWN` | represents unknown message type
+`(E)  ERROR` | error message
+`(W)  WARNING` | warning message
+`(F)  TASK_FAILED` | task failed message
+`(I)  INFORMATION` | information message
+`(PV) PRE_VALIDATE` | Pre validate message
+`(TV) POST_VALIDATE` | Post validate message
+`(PE) PRE_EXECUTE` | pre-execute message
+`(TV) POST_EXECUTE` | post-execute message
+`(P)  PROGRESS` | progress message
+`(SC) STATUS_CHANGE` | status change message
+`(QC) QUERY_CANCEL` | query cancel message
+`(D)  DIAGNOSTICS` | diagnostics message
+`(C)  CUSTOM` | custom message
+`(DE) DIAGNOSTICS_EX` | extended diagnostics message (Fired when a child package is being executed. Message contains XML with parameters passed to child package)
+`(ND) NON_DIAGNOSTIS` | non diagnostics message
+`(VC) VARIABLE_VALUE_CHANGE` | variable value change message
+`(U)  UNKNOWN` | represents unknown message type
 
 ## `@folder`
 
@@ -156,7 +156,7 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 Used only for detailed results filtering in `VERBOSE` mode.
 Comma separated list of phase filters. Only execution component phases which name is matching the filter are returned.
-`EXECUTION_COMPONENT_PHASES(`**`ECP`**`)iiiii` has to be active for the filter to take effect.
+`EXECUTION_COMPONENT_PHASES(ECP)iiiii` has to be active for the filter to take effect.
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
 
 ## `@task_filter`
