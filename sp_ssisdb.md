@@ -9,19 +9,21 @@ It is a tool for easy (and advanced) analysis of what is going on on SSIS Server
 
 ## Parameters
 
-* [`@op nvarchar(max) = NULL`](#op-nvarcharmax--null) - Operator parameter - universal operator for setting large range of conditions and filters
-* `@status nvarchar(MAX) = NULL` - Comma separated list of execution statuses to return. Default NULL means all. See below for more details
-* `@folder nvarchar(max) = NULL` - Comma separated list of folder filters. Default NULL means no filtering. See below for more details
-* `@project nvarchar(max) = NULL`  --Comma separated list of project filters. Default NULL means no filtering. See below for more details
-* `@package nvarchar(max) = NULL`  --Comma separated list of package filters. Default NULL means no filtering. See below for more details
-* `@msg_type nvarchar(max) = NULL` - Comma separated list of Message types. When not provided, then for in row data a default combination of ERROR,TASK_FAILED is being used.
-* `@event_filter nvarchar(max) = NULL` - Comma separated list of event LIKE filters. Used only for detailed results filtering
-* `@phase_filter nvarchar(max) = NULL` - Comma separated list of phase LIKE filters. Used only for detailed results filtering
-* `@task_filter nvarchar(max) = NULL` - Comma separated list of task LIKE filters. Used only for detailed results filtering
-* `@subcomponent_filter nvarchar(max) = NULL` - Comma separated list of sub-component LIKE filters. Used only for detailed results filtering.
-* `@package_path nvarchar(max) = NULL` - Comma separated list of package_path LIKE filters. Used only for detailed results filtering
-* `@execution_path nvarchar(max)  = NULL` - Comma separated list of execution_path LIKE filters. Used only for detailed results filtering
-* `@msg_filter nvarchar(max) = NULL` - Comma separated list of message LIKE filters. Used only for detailed results filtering
+Parameter | Description
+--- | ---
+[`@op`](#op-nvarcharmax--null) | Operator parameter - universal operator for setting large range of conditions and filters
+`@status` | Comma separated list of execution statuses to return. Default NULL means all. See below for more details. Supports [LIKE filters](#like-filters).
+`@folder` | Comma separated list of folder filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
+`@project` | Comma separated list of project filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
+`@package` | Comma separated list of package filters. Default NULL means no filtering. See below for more details.  Supports [LIKE filters](#like-filters).
+`@msg_type` | Comma separated list of Message types. When not provided, then for in row data a default combination of `ERROR`, `TASK_FAILED` is being used.
+`@event_filter` | Comma separated list of event [LIKE filters](#like-filters). Used only for detailed results filtering
+`@phase_filter` | Comma separated list of phase [LIKE filters](#like-filters). Used only for detailed results filtering
+`@task_filter` | Comma separated list of task [LIKE filters](#like-filters). Used only for detailed results filtering
+`@subcomponent_filter` | Comma separated list of sub-component [LIKE filters](#like-filters). Used only for detailed results filtering.
+`@package_path` | Comma separated list of package_path [LIKE filters](#like-filters). Used only for detailed results filtering
+`@execution_path` | Comma separated list of execution_path [LIKE filters](#like-filters). Used only for detailed results filtering
+`@msg_filter` | Comma separated list of message [LIKE filters](#like-filters). Used only for detailed results filtering
 
 ---
 
@@ -61,19 +63,146 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `EXECUTION_MESSAGES(`**`EM`**`)iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 `EXECUTION_DATA_STATISTICS(`**`EDS`**`)iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 `EXECUTION_COMPONENT_PHASES(`**`ECP`**`)iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+
+### `@op` samples
+
+Sample | Description
+--- | ---
+`LAST10` | Last 10 executions will be returned
+`LAST5 FOLDER` | Last 5 executions per folder will be returned
+`LAST10 PROJECT` | last 10 executions per folder/project will be returned
+`E L6 EM EP` | last 6 executions per Executable (package) will be returned including overview of error messages and executed packages
+`L5 E S F` | last 5 executions per executable with status Success or Failure will be returned
+`L10 >00:15:30` | Last 10 executions with duration longer than 15 minutes and 30 seconds
+`815350 815500` | Executions with `execution_id` between 815350 and 815500 are returned
+`06:00:00` | All executions since 06:00:00 today will be returned
+`06:00:00 12:30:00` |  All executions from today between 06:00:00 and 12:30:00 today will be returned
+`2017-01-20T06:00:00 2017-01-21T13:35:00` | All executions between 2017-01-20 6:00:00 and 2017-01-21 13:35:00 will be returned
+`2017-01-20T06:00:00 12:30:00` | All executions between 2017-01-20 06:00:00 and today 12:30:00 will be returned
+
 ---
+
+## `@status` - Execution Statuses
+
+Below list of execution statuses are available for filter:
+
+Status Filter | Description
+--- | ---
+`CREATED(`**`TD`**`)` | Operation was created but not executed yet
+`(`**`R`**`)UNNING` | Operation is running
+`(`**`S`**`)UCCESS` | Operation ended successfully
+`(`**`F`**`)FAILED` | Operation execution failed
+`(`**`C`**`)CANCELLED` | Operation execution was cancelled
+`(`**`P`**`)ENDING` | Operation was set for exectuion, but he execution is stil pending
+`(`**`U`**`)NEXPECTED` | Operetion edend unexpectedly
+`STOPPIN(`**`G`**`)` | Operation is in process of stpping
+`COMPLETED(`**`CD`**`)` | Operation was completed
+
+## `@msg_type` - Message Types
+
+Below message filters are supported. By default `ERROR` and `TASK_FAILED` messages are included
+
+Message Filter | Description
+--- | ---
+`(`**`E`**`)  ERROR` | error message
+`(`**`W`**`)  WARNING` | warning message
+`(`**`F`**`)  TASK_FAILED` | task failed message
+`(`**`I`**`)  INFORMATION` | information message
+`(`**`PV`**`) PRE_VALIDATE` | Pre validate message
+`(`**`TV`**`) POST_VALIDATE` | Post validate message
+`(`**`PE`**`) PRE_EXECUTE` | pre-execute message
+`(`**`TV`**`) POST_EXECUTE` | post-execute message
+`(`**`P`**`)  PROGRESS` | progress message
+`(`**`SC`**`) STATUS_CHANGE` | status change message
+`(`**`QC`**`) QUERY_CANCEL` | query cancel message
+`(`**`D`**`)  DIAGNOSTICS` | diagnostics message
+`(`**`C`**`)  CUSTOM` | custom message
+`(`**`DE`**`) DIAGNOSTICS_EX` | extended diagnostics message (Fired when a child package is being executed. Message contains XML with parameters passed to child package)
+`(`**`ND`**`) NON_DIAGNOSTIS` | non diagnostics message
+`(`**`VC`**`) VARIABLE_VALUE_CHANGE` | variable value change message
+`(`**`U`**`)  UNKNOWN` | represents unknown message type
+
+## `@folder`
+
+Comma separated list of Folder filters. When specified only executions of packages from projects belonging to provided folders list are shown.
+
+Supports [LIKE filters](#like-filters). Default NULL means any folder.
+
+## `@project`
+
+Comma separated list of project filters. When specified, only executions of packages from projects matching the filter are shown.
+
+All matching project cross belonging to folders specified by @folder parameter are used.
+
+Supports [LIKE filters](#like-filters). Default NULL means any project.
+
+## `@package`
+
+Comma separated list of package filters. When specified only executions of packages whose name is matching the @package filer are shown.
+
+Package are shown from all folders/projects matching the @folder/@project parameter.
+
+Supports [LIKE filters](#like-filters). Default NULL means any package.
+
+## `@event_filter`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated list of event filters. Only messages for events whose name is matching the filter are returned.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `@phase_filter`
+
+Used only for detailed results filtering in `VERBOS`E mode.
+Comma separated list of phase filters. Only execution component phases which name is matching the filter are returned.
+`EXECUTION_COMPONENT_PHASES(`**`ECP`**`)iiiii` has to be active for the filter to take effect.
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `task_filter`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated lists of task filters. Only events, phases and messages for tasks which name is matching the filter are returned.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `@subcomponent_filter`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated list of sub-component filters. Only messages for subcomponents which name is matching the filter are returned.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `@package_path`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated list of package paths. Only executable statistics and messages, execution component phases and execution data statistics which match the `@package_path` filter are returned.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `@execution_path`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated list of package paths.Only executable statistics and messages, execution component phases and execution data statistics which match the `@execution_path` filter are returned.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
 ## LIKE Filters
 
 LIKE filters allow passing comma separated list of filters.
-Filter supports LIKE wildcards `%` and `_`.
+Filter supports LIKE wildcard `%` and `_`.
 
 Filter can be prefixed with `[-]` (minus symbol). In that case it means that matching results should be excluded. This has precedence.
 
-### Samples
+### LIKE Samples
 
 LIKE Sample         | Description
---------------------| -----------------------
-`SC%,%IT`           | Specifies that all matches starting with "SC" or ending with "IT" will be returned
-`%SAP%`             | Specifies that all matches containing "SAP" will be returned
-`SC%,-%SAP%`        | Specifies that all matches starting with "SC" but not containing "SAP" will be returned
-`%,-%OnPost%`       | Specifies that all matches except those containing "OnPost" will be returned
+------------------- | -----------------------
+`SC%,%IT` | Specifies that all matches starting with "SC" or ending with "IT" will be returned
+`%SAP%` | Specifies that all matches containing "SAP" will be returned
+`SC%,-%SAP%` | Specifies that all matches starting with "SC" but not containing "SAP" will be returned
+`%,-%OnPost%` | Specifies that all matches except those containing "OnPost" will be returned
