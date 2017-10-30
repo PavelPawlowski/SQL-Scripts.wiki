@@ -8,13 +8,13 @@ Generates Partition function for specified ranges in specified format.
 sp_tblCreatePartitionFunction [parameters]
 ```
 
-##Parameters
+## Parameters
 
 Parameter | Data Type | Default | Description
 --------- | --------- | ------- | -----------
 `@pfName` | `nvarchar(128)` | `NULL` | Partition function name
-`@rangeStart` | `sql_variant` | `NULL` | Start of the Range. You should pass proper data type or string in proper format.
-`@rangeEnd` | `sql_variant` | `NULL` | End of the Range. You should pass proper data type or string in proper format
+[`@rangeStart`](#range-parameters-specification) | `sql_variant` | `NULL` | Start of the Range. You should pass proper data type or string in proper format.
+[`@rangeEnd`](#range-parameters-specification) | `sql_variant` | `NULL` | End of the Range. You should pass proper data type or string in proper format
 `@boundaryType` | `nvarchar(5)` | `'RIGHT'` | Range Boundary Type (`RIGHT` or `LEFT`)
 `@incrementValue` | `int` | `1` | Specifies how many increment units should be incremented in each step
 `@incrementUnit` | `nvarchar(10)` | `'MONTH'` | Range Increment Type eg. `YEAR`, `MONTH`, `WEEK`, `ISO_WEEK`, `DAY`. Used only for date ranges.
