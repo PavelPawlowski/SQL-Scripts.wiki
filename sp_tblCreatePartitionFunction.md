@@ -20,7 +20,7 @@ Parameter | Data Type | Default | Description
 `@incrementUnit` | `nvarchar(10)` | `'MONTH'` | Range Increment Type eg. `YEAR`, `MONTH`, `WEEK`, `ISO_WEEK`, `DAY`. Used only for date ranges.
 `@useIntegerDates` | `bit` | `1` | Specifies whether dates should be interpreted as integers or as original range date data type in case of Dates
 `@integerFormatType` | `tinyint` | `2` | Specifies how the int data type is being formatted: <ul><li>`1` = format is yyyymmdd</li><li>`2` = format using yyyxx(x) where xx(x) represents month, week or day</li></ul>
-`@printScriptOnly` | `bit` | `1` Specifies whether script should be printed or the function should be automatically created.
+`@printScriptOnly` | `bit` | `1` | Specifies whether script should be printed or the function should be automatically created.
 
 ## Range parameters specification
 
