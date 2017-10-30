@@ -118,7 +118,7 @@ Message Filter | Description
 `(D)  DIAGNOSTICS` | diagnostics message
 `(C)  CUSTOM` | custom message
 `(DE) DIAGNOSTICS_EX` | extended diagnostics message (Fired when a child package is being executed. Message contains XML with parameters passed to child package)
-`(ND) NON_DIAGNOSTIS` | non diagnostics message
+`(ND) NON_DIAGNOSTICS` | non diagnostics message
 `(VC) VARIABLE_VALUE_CHANGE` | variable value change message
 `(U)  UNKNOWN` | represents unknown message type
 
