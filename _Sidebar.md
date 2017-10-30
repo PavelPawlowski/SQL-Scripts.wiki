@@ -15,3 +15,9 @@
   * [sp_HelpRights](sp_HelpRights)
 * [msdb](msdb)
   * [sp_JobStatus](sp_JobStatus)
+* [Tables Management](TablesManagement)
+  * [Partitioning](Partitioning)
+    * [sp_tblCreatePartitionFunction](sp_tblCreatePartitionFunction)
+    * [sp_HelpPartitionFunction](sp_HelpPartitionFunction)
+    * [sp_HelpPartitionScheme](sp_HelpPartitionScheme)
+    

@@ -20,3 +20,12 @@ Scripts simplifying user rights management in SQL Server.
 ## [msdb](msdb)
 
 Stored procedures related to msdb system database.
+
+## [Tables Management](TablesManagement)
+
+Contains stored procedures for managing tables.
+
+### [Partitioning](Partitioning)
+ 
+Contains stored procedure for managing partitioned tables.
+
