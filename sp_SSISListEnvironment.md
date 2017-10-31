@@ -15,7 +15,7 @@ Parameter | Data Type | Description
 `@variables` | `nvarchar(max)`| Comma separated lists of environment variables to list. Supports [wildcards](#wildcards).<br>Only variables matching provided pattern are returned
 `@value` | `nvarchar(max)` | Comma separated list of environment variable values. Supports [wildcards](#wildcards).<br>Only variables wich value in string representaion matches provided pattern are listed.<br>Ideal when need to find all environments and variables using particular value. Eg. Updating to new password.
 `@exactValue` | `nvarchar(max)` | Exact value of variables to be matched. Only one of `@exactvalue` or `@value` can be specified at a time
-`@decryptSensitive` | `bit` | Specifies whether sensitive data should be decrypted.
+`@decryptSensitive` | `bit` | Specifies whether sensitive data should be decrypted.<br>**Caller must be member of `[db_owner]` or `[ssis_sensitive_access]` database role or member of `[sysadmin]` server role to be able to decrypt sensitive information.** `[ssis_sensitive_access]` database role is created by the script if not exists and by default `[ssis_admin]` role is added to the `[ssis_sensitive_access]` role.
 
 ## Wildcards
 

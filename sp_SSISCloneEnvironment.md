@@ -20,9 +20,12 @@ Parameter | Data Type | Descriptin
 `@environment` | `nvarchar(max)` | Comma separated lists of environments.  support [wildcards](#wildcards)<br>Variables from all environment matching the condition will be scripted.
 `@variables` | `nvarchar(max)` | Comma separated lists of environment variables to script. Supports [wildcards](#wildcards)<br>Only variables which name is matching pattern are scripted
 `@destinationFolder` | `nvarchar(128)` | Pattern for naming Destination Folder. `%` in the destination folder name is replaced by the name of the source folder.<br>Allows easy cloning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
-`@destinationEnvironment` | `nvarchar(128)` | Pattern for naming destination Environment. `%` in the destination environment name is replaced by the source environment name.<br>Allows easy clonning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
+`@destinationEnvironment` | `nvarchar(128)` | Pattern for naming destination Environment. `%` in the destination environment name is replaced by the source environment name.<br>Allows easy cloning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
 `@autoCreate` | `bit` | Specifies whether the destination Folder/Environment should be auto-created if not exists.<br>It sets default value for the script
-`@overwrite` | `bit` |Specifies whether destination environment variables should be overwriten.<br> sets default for the script
+`@overwrite` | `bit` |Specifies whether destination environment variables should be overwritten.<br> Sets default for the script
+`@value` | `nvarchar(max)` | Comma separated list of environment variable values. Supports [wildcards](#wildcards). Only variables which value matches the provided pattern are scripted
+`@exactValue` | `nvarchar(max)` | Exact value of variables to be matched. Have priority above `@value`. Only variables which value is exactly matching the `@exactValue` are scripted.
+`@decryptSensitive` | `bit` | Specifies whether sensitive data should be decrypted.<br>**Caller must be member of `[db_owner]` or `[ssis_sensitive_access]` database role or member of `[sysadmin]` server role to be able to decrypt sensitive information.** `[ssis_sensitive_access]` database role is created by the script if not exists and by default `[ssis_admin]` role is added to the `[ssis_sensitive_access]` role.
 
 ## Wildcards
 
