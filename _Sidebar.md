@@ -5,6 +5,7 @@
   * [sp_SSISListEnvironment](sp_SSISListEnvironment)
   * [sp_SSISCloneEnvironment](sp_SSISCloneEnvironment)
   * [sp_SSISCloneConfiguration](sp_SSISCloneConfiguration)
+  * [sp_SSISClonePermissions](sp_SSISClonePermissions)
   * [sp_SSISCloneProject](sp_SSISCloneProject)
   * [sp_SSISMapEnvironment](sp_SSISMapEnvironment)
   * [sp_SSISResetConfiguration](sp_SSISResetConfiguration)
