@@ -16,7 +16,8 @@ Parameter | Data Type | Default Value | Description
 `@folder` | `nvarchar(max)` | `NULL` | Comma separated list of folders to script Permissions. Supports [wildcards](#wildcards)
 `@object` | `nvarchar(max)` | `%` | Comma separated list of object names (project or environment). Supports [wildcards](#wildcards)
 `@type` | `nvarchar(MAX)` | `FOLDER,PROJECT,ENVIRONMENT` | Comma separate list of object types to script permissions.<br>Currently Supports FOLDER, PROJECT and ENVIRONMENT
-
+`@targetFolderName` | `nvarchar(128)` | `%` | Defines the target folder name. The `%` wildcard is replaced by the original folder name
+`@targetObjectName` | `nvarchar(128)` | `%` | Defines the target object name. The % wildcard is replaced by the original object name.<br>It is shared for both Project and Environment names.For different names of projects and environments it is necessary to script permissions for those separately.
 
 ## Wildcards
 
