@@ -46,6 +46,6 @@ Clone permission for projects and environments from all folders. Only permission
 ```SQL
 sp_SSISClonePermission
      @folder      = '%' 
-     ,@object           = 'DEV_%,-%_copy'
-     ,@type             = 'PROJECT,ENVIRONMENT'
+     ,@object     = 'DEV_%,-%_copy'
+     ,@type       = 'PROJECT,ENVIRONMENT'
 ```
