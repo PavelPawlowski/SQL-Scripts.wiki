@@ -16,7 +16,7 @@
   * [sp_HelpRights](sp_HelpRights)
 * [msdb](msdb)
   * [sp_JobStatus](sp_jobStatus)
-  * [sp_ScheduleStatus](sp_ScheduleStatus.md)
+  * [sp_ScheduleStatus](sp_ScheduleStatus)
 * [Tables Management](TablesManagement)
   * [Partitioning](Partitioning)
     * [sp_tblCreatePartitionFunction](sp_tblCreatePartitionFunction)
