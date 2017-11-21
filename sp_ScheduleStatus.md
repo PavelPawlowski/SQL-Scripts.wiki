@@ -15,6 +15,11 @@ Parameter | Description
 --- | ---
 `@filter` | Comma separated list of agent schedule names to be printed. When not provided, all schedules are scripted. Supports [wildcards](#wildcards).
 `@status` | Status of the schedules to be scripted: <ul><li>`1` = Enabled</li><li>`0` = Disabled</li><li>`NULL` = Both disabled and enabled</li></ul>
+`@job` | Comma separated list of aget job names. When provided then only schedules for jobs with matching names are scripted. Supports [wildcards](#wildcards).
+`@category` | Comma separated list of job category names. When provided then only schedules for jobs belonging to matching category names are scripted. Supports [wildcards](#wildcards).
+
+
+`@filter`, `@status`, `@job` and `@category` parametgers are combined with AND when provided together.
 
 ## Wildcards
 

@@ -13,8 +13,12 @@ sp_JobStatus [parameters]
 
 Parameter | Description
 --- | ---
-`@filter` | Comma separated list of agent job names to be scripted. When not provided, all jobs are scripted. Supports [wildcards](#wildcards).
+`@filter` | Comma separated list of agent job schedule names to be scripted. When not provided, all schedules are scripted. Supports [wildcards](#wildcards).
 `@status` | Status of the jobs to be scripted: <ul><li>`1` = Enabled</li><li>`0` = Disabled</li><li>`NULL` = Both disabled and enabled</li></ul>
+`@category` | Comma separated list of job category names. When provided then only jobs belonging to matching category names are scripted. Supports [wildcards](#wildcards).
+
+
+`@filter`, `@status` and `@category` parametgers are combined with AND when provided together.
 
 ## Wildcards
 
