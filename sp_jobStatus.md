@@ -6,15 +6,15 @@ Useful during maintenance breaks to generate script for disabling all active job
 ## Usage
 
 ```SQL
-sp_jobstatus [parameters]
+sp_JobStatus [parameters]
 ```
 
 ## Parameters
 
 Parameter | Description
 --- | ---
-`@filter` | Comma separated list of agent job names to be printed. When not provided, all jobs are printed. Supports [wildcards](#wildcards).
-`@job_status_to_script` | Status of the jobs to be printed: <ul><li>`1` = Enabled</li><li>`0` = Disabled</li><li>`NULL` = Both disabled and enabled</li></ul>
+`@filter` | Comma separated list of agent job names to be scripted. When not provided, all jobs are scripted. Supports [wildcards](#wildcards).
+`@status` | Status of the jobs to be scripted: <ul><li>`1` = Enabled</li><li>`0` = Disabled</li><li>`NULL` = Both disabled and enabled</li></ul>
 
 ## Wildcards
 
