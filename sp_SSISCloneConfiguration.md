@@ -17,9 +17,12 @@ Parameter | Data Type | Description
 `@folder` | `nvarchar(max)` | Comma separated list of project folders to script configurations. Supports [wildcards](#wildcards)<br>Configurations for projects in matching folders will be scripted
 `@project` | `nvarchar(max)` | Comma separated list of projects to script configurations. Support [wildcards](#wildcards)<br>Configurations for matching projects will be scripted
 `@object` | `nvarchar(max)` | Comma separated list of source objects which parameter configuration should be cloned. Supports [wildcards](#wildcards).<br>Configurations for matching objects will be scripted.
-`@parameter` | `nvarchar(max)` | Comma separated list of parameter names which configuration should be cloned. Supports [wildcards](#wildcards).<br>Configurations for matching paramters will be scripted.
-`@destinationFolder` | `nvarchar(128)` | Pattern for naming Destination Folder. `%` in the destinaton folder name is replaced by the name of the source folder.<br>Allows easy cloning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script.
+`@parameter` | `nvarchar(max)` | Comma separated list of parameter names which configuration should be cloned. Supports [wildcards](#wildcards).<br>Configurations for matching parameters will be scripted.
+`@cloneReferences` | `bit` | Specifies whether to clone references to environments.
+`@cloneReferencedEnvironments` | `bit` | Specifies whether to clone referenced environments. If enabled then also complete referenced environments will be scripted.
+`@destinationFolder` | `nvarchar(128)` | Pattern for naming Destination Folder. `%` in the destination folder name is replaced by the name of the source folder.<br>Allows easy cloning of multiple folders by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script.
 `@destinationProject` | `nvarchar(128)` | Pattern for naming destination Project. `%` in the destination project name is replaced by the source project name.<br>Allows easy cloning of multiple project configurations by prefixing or suffixing the `%` pattern.<br>It sets the default value for the script
+`@destinationEnvironment` | `nvarchar(128)` | Pattern for naming destination Environment. `%` in the destination environment name is replaced by the source environment name.
 `@decryptSensitive` | `bit` | Specifies whether sensitive data should be decrypted.<br>**Caller must be member of `[db_owner]` or `[ssis_sensitive_access]` database role or member of `[sysadmin]` server role to be able to decrypt sensitive information.** `[ssis_sensitive_access]` database role is created by the script if not exists and by default `[ssis_admin]` role is added to the `[ssis_sensitive_access]` role.
 
 ## Wildcards

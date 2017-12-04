@@ -24,7 +24,8 @@ Parameter | Description
 [`@package_path`](#package_path) | Comma separated list of package_path [LIKE filters](#like-filters). Used only for detailed results filtering
 [`@execution_path`](#execution_path) | Comma separated list of execution_path [LIKE filters](#like-filters). Used only for detailed results filtering
 [`@msg_filter`](#msg_filter) | Comma separated list of message [LIKE filters](#like-filters). Used only for detailed results filtering
-
+[`@src_component_name`](#src_component_name) | Comma separated list of source component [LIKE filters](#like-filters). Used only for detailed results filtering in `execution_data_statistics` result set.
+[`@dst_component_name`](#dst_component_name)  | Comma separated list of destination component [LIKE filters](#like-filters). Used only for detailed results filtering in `execution_data_statistics` result set.
 ---
 
 ## **`@op`** `nvarchar(max) = NULL`
@@ -41,9 +42,9 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `END_TIME (ET)[_A\|_ASC]` | Use End Time for searching (By Default Create Time is used). Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
 `CREATE_TIME (CT)[_A\|_ASC]` | Use Create Time for searching. This is the default. Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
 `>\|>=\|<\|<=\|=dddddd` | Duration Specifier. If provided then only operations with duration corresponding to the specifier are returned. Multiple specifiers are combined with AND. If multiple durations are specified for the same specifier, MAX duration is used for `[>]` and `[>=]` and and MIN duration for `[<]`, `[<=]`, `[=]`. <br><br> **`dddddd`** - Specifies duration in one of below allowed formats: <ul><li>`hh:MM[:ss[.fff]]` - If only time is specified, it represents duration in hours, minutes, seconds and fraction of second.</li><li>`iiidhh:MM[:ss[.fff]]` - if `iii` followed by `d` specifies number of days. Followed by optional time in hour, minutes, seconds and fraction of seconds.</li></ul>
-`PROCESS_ID(PI)iiiiii` | ProcessID Specifier. If provided, then only operations with specific process_id are returned. `iiiiii` is integer value representing process_id. Multiple declarations can be specified to filter for multiple process_ids.
-`CALLER_NAME(CN)xxxxxxx` | Caller name specifier. If provided then only operations which caller corresponds to provided caller are returned. `xxxxxxx` represents the caller name. Multiple declarations can be specified to filter for multiple callers. Caller name supports [LIKE filters](#like-filters).
-`STOPPED_BY(SB)xxxxxxx` | Stopped by specifier. If provided then only operations which were stopped by provided name are returned. `xxxxxxx` represents the name of the user who stopped the operation. Multiple declarations can be specified to filter for multiple users. Stopped By name supports [LIKE filters](#like-filters).
+`PROCESS_ID(PID):iiiiii` | ProcessID Specifier. If provided, then only operations with specific process_id are returned. `iiiiii` is integer value representing process_id. Multiple declarations can be specified to filter for multiple process_ids.
+`CALLER_NAME(CN):xxxxxxx` | Caller name specifier. If provided then only operations which caller corresponds to provided caller are returned. `xxxxxxx` represents the caller name. Multiple declarations can be specified to filter for multiple callers. Caller name supports [LIKE filters](#like-filters).
+`STOPPED_BY(SB):xxxxxxx` | Stopped by specifier. If provided then only operations which were stopped by provided name are returned. `xxxxxxx` represents the name of the user who stopped the operation. Multiple declarations can be specified to filter for multiple users. Stopped By name supports [LIKE filters](#like-filters).
 `(32B)IT` | Filter only 32 bit executions.
 `(64B)IT` | Filter only 64 bit executions.
 `PARAMS(PM)` | Include execution parameters in Execution Details. If `DECRYPT_SENSITIVE(DS)` is included, then sensitive values are decrypted.
@@ -172,7 +173,7 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 Used only for detailed results filtering in `VERBOSE` mode.
 
-Comma separated lists of task filters. Only events, phases and messages for tasks which name is matching the filter are returned.
+Comma separated lists of task filters. Only events, phases and messages for tasks which name is matching the filter are returned.  In messages it is applied on `source_name` field.
 
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
 
@@ -207,6 +208,22 @@ Used only for detailed results filtering in `VERBOSE` mode.
 Comma separated list of filters which are applied on the message body.
 
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied.
+
+## `@src_component_name`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated list of filters which are applied on field `source_component_name` for the `execution_data_statistics` result set.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied..
+
+## `dst_component_name`
+
+Used only for detailed results filtering in VERBOSE mode.
+
+Comma separated list of filters which are applied on field `destination_component_name` for the `execution_data_statistics` result set.
+
+Supports [LIKE filters](#like-filters). Default NULL means filter is not applied..
 
 ## LIKE Filters
 
