@@ -36,7 +36,7 @@ Operator | Description
 ------------------------- | ----------
 `?` | Print this help
 `iiiiiiiiiiiiii` | (integer values) Specifies range of execution_id(s) to return basic information. If single integer is provided, than executions starting with that id will be returned. In case of multiple integers, range between minimum and maximum id is returned.
-`(L)ASTiiiii` | Optional Keyword which modifies output only to LAST iiiii records. The LAST records are returned per group. If `iiiii` is not provided then then last 1 execution is returned. If Keyword is missing the default LAST 100 records are retrieved
+`(L)AST:iiiii` | Optional Keyword which modifies output only to LAST iiiii records. The LAST records are returned per group. If `iiiii` is not provided then then last 1 execution is returned. If Keyword is missing the default LAST 100 records are retrieved
 Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then executions since that Date/Time are returned. If multiple Date/Time values are provided then executions between MIN and MAX values are returned.<br><ul><li>If only time is provided then the time is interpreted as Time of current day</li><li>If only date is provided then it is interpreted as midnight of that day (`yyyy-mm-ddT00:00:00`)</li><li>When Date/Time is passed then time is separated by `T` from date. In that case hours have to be provided as two digits.</ul>
 `START_TIME (ST)[_A\|_ASC]` |  Use Start Time for searching (By Default Create Time is used). Optional `[_A]` or `[_ASC]` modifier can be used to use Ascending Sorting. Default is Descending.
 `END_TIME (ET)[_A\|_ASC]` | Use End Time for searching (By Default Create Time is used). Optional [_A] or [_ASC] modifier can be used to use Ascending Sorting. Default is Descending.
@@ -51,14 +51,14 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `FOLDER (FLD)` | Optional keyword which specifies the result will be grouped by FOLDER. Number of last records is per folder.
 `(P)ROJECT` | Optional keyword which specifies the result will be grouped by FOLDER, PROJECT. Number of last records is per project
 `(E)XECUTABLE` | Optional keyword which specifies the result will be grouped by FOLDER, PROJET, EXECUTABLE. Number of last records is per EXECUTABLE
-`MA(X)iiiii` | Optional keyword which specifies that when the LAST rows are returned per FOLDER, PROJECT, EXECUTABLE, then maximum of LAST `iiiii` rows will be retrieved and those grouped and returned as per above specification
+`MA(X):iiiii` | Optional keyword which specifies that when the LAST rows are returned per FOLDER, PROJECT, EXECUTABLE, then maximum of LAST `iiiii` rows will be retrieved and those grouped and returned as per above specification
 `DECRYPT_SENSITIVE (DS)` | Decrypt sensitive information. If specified, sensitive data will be decrypted and the values provided. <br>**Caller must be member of `[db_owner]` or `[ssis_sensitive_access]` database role or member of `[sysadmin]` server role to be able to decrypt sensitive information**. `[ssis_sensitive_access]` database role is created by the script if not exists and by default `[ssis_admin]` role is added to the `[ssis_sensitive_access]` role.
 `FOLDER_DETAILS(FD)` | Include detailed information about folder from which the executed package originates. Information is provided in form of xml in the `objects_details` column. Included is information about project and environments in the folder.
 `PROJECT_DETAILS(PRD)` | Include detailed information about project from which the executed package originates. Information is provided in form of xml in the `objects_details` column. Included is information about project parameters and packages in the project. if `DECRYPT_SENSITIVE(DS)` is included, sensitive values are decrypted.
 `OBJECT_DETAILS(OD)` | Include detailed information about the executed package. Information is provided in form of xml in the `objects_details` column. Included is information about package parameters. If `DECRYPT_SENSITIVE(DS)` is included, sensitive values are decrypted.
 `AGENT_REFERENCES (AGR)` | Include information about Agent Jobs referencing the packages (Slow-downs the retrieval). Runs in caller context. Caller must have permissions to msdb.
 `AGENT_JOB (AGT)` | If available, Retrieve information about agent Job which started the execution. (Slow-down the retrieval). Runs in caller context. Caller must have permissions to msdb.
-`(V)ERBOSEiiiiii` | Used to pass execution ID for which detailed overview should be provided. it has priority over the overview ranges. In case multiple integer numbers are provided, it produces verbose information for the maximum integer provided. If verbose is specified without any integer number, then verbose information is provided for the last operation.
+`(V)ERBOSE:iiiiii` | Used to pass execution ID for which detailed overview should be provided. it has priority over the overview ranges. In case multiple integer numbers are provided, it produces verbose information for the maximum integer provided. If verbose is specified without any integer number, then verbose information is provided for the last operation.
 `(R)UNNING` | Filter Modifier applies RUNNING `@status` filter
 `(S)UCCESS` | Filter Modifier applie SUCCESS `@statu`s` filter
 `(F)AILURE` | Filter modifier applies FAILURE `@status` filter
@@ -69,21 +69,21 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `STOPPIN(G)` | Filter modifier applies STOPPING `@status` filter
 `COMPLETED (CD)` | Filter modifier applies COMPLETED `@status` filter
 `EXECUTED_PACKAGES (EP)` | Include information about executed packages per result in the overview list. (Slow-downs the retrieval)
-`EXECUTABLE_STATISTICS(ES)iiiii` | Include executable statistics in the details verbose output. `iiiii` specifies max number of rows. If not provided then default 1000 rows are returned. `iiiii <0` = All rows are returned and is the same as not including the `iiiii` part.
-`EXECUTION_MESSAGES(EM)iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
-`EXECUTION_DATA_STATISTICS(EDS)iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
-`EXECUTION_COMPONENT_PHASES(ECP)iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+`EXECUTABLE_STATISTICS(ES):iiiii` | Include executable statistics in the details verbose output. `iiiii` specifies max number of rows. If not provided then default 1000 rows are returned. `iiiii <0` = All rows are returned and is the same as not including the `iiiii` part.
+`EXECUTION_MESSAGES(EM):iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+`EXECUTION_DATA_STATISTICS(EDS):iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
+`EXECUTION_COMPONENT_PHASES(ECP):iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 
 ### `@op` samples
 
 Sample | Description
 --- | ---
-`LAST10` | Last 10 executions will be returned
-`LAST5 FOLDER` | Last 5 executions per folder will be returned
-`LAST10 PROJECT` | last 10 executions per folder/project will be returned
+`LAST:10` | Last 10 executions will be returned
+`LAST:5 FOLDER` | Last 5 executions per folder will be returned
+`LAST:10 PROJECT` | last 10 executions per folder/project will be returned
 `E L6 EM EP` | last 6 executions per Executable (package) will be returned including overview of error messages and executed packages
-`L5 E S F` | last 5 executions per executable with status Success or Failure will be returned
-`L10 >00:15:30` | Last 10 executions with duration longer than 15 minutes and 30 seconds
+`L:5 E S F` | last 5 executions per executable with status Success or Failure will be returned
+`L:10 >00:15:30` | Last 10 executions with duration longer than 15 minutes and 30 seconds
 `815350 815500` | Executions with `execution_id` between 815350 and 815500 are returned
 `06:00:00` | All executions since 06:00:00 today will be returned
 `06:00:00 12:30:00` |  All executions from today between 06:00:00 and 12:30:00 today will be returned
@@ -213,7 +213,7 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 Used only for detailed results filtering in VERBOSE mode.
 
-Comma separated list of filters which are applied on field `source_component_name` for the `execution_data_statistics` result set.
+Comma separated list of filters which are applied on field `source_component_name` for the `execution_data_statistics` result set and `source_name` for the `event_messages` result set.
 
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied..
 
