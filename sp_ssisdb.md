@@ -47,6 +47,8 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `STOPPED_BY(SB):xxxxxxx` | Stopped by specifier. If provided then only operations which were stopped by provided name are returned. `xxxxxxx` represents the name of the user who stopped the operation. Multiple declarations can be specified to filter for multiple users. Stopped By name supports [LIKE filters](#like-filters).
 `(32B)IT` | Filter only 32 bit executions.
 `(64B)IT` | Filter only 64 bit executions.
+`MILLISECONDS(MS)` | Include duration in milliseconds (for Execution Component Phases it in nanoseconds)
+`LOCAL_TIME(LT)` | Use Local Time in the TimeStamps - DATETIMEOFFSET is converted to DATETIME2(7)'
 `PARAMS(PM)` | Include execution parameters in Execution Details. If `DECRYPT_SENSITIVE(DS)` is included, then sensitive values are decrypted.
 `FOLDER (FLD)` | Optional keyword which specifies the result will be grouped by FOLDER. Number of last records is per folder.
 `(P)ROJECT` | Optional keyword which specifies the result will be grouped by FOLDER, PROJECT. Number of last records is per project
@@ -203,7 +205,7 @@ Supports [LIKE filters](#like-filters). Default NULL means filter is not applied
 
 ## `@msg_filter`
 
-Used only for detailed results filtering in `VERBOSE` mode.
+Used for detailed results filtering in `VERBOSE` mode as well as filtering of the in-row event messages in xml format which are included by the `EVENT_MESSAGES(ME)` switch
 
 Comma separated list of filters which are applied on the message body.
 
