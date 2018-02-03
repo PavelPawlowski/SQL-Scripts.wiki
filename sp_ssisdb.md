@@ -62,7 +62,7 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `AGENT_JOB (AGT)` | If available, Retrieve information about agent Job which started the execution. (Slow-down the retrieval). Runs in caller context. Caller must have permissions to msdb.
 `(V)ERBOSE:iiiiii` | Used to pass execution ID for which detailed overview should be provided. it has priority over the overview ranges. In case multiple integer numbers are provided, it produces verbose information for the maximum integer provided. If verbose is specified without any integer number, then verbose information is provided for the last operation.
 `(R)UNNING` | Filter Modifier applies RUNNING `@status` filter
-`(S)UCCESS` | Filter Modifier applie SUCCESS `@statu`s` filter
+`(S)UCCESS` | Filter Modifier applies SUCCESS `@status` filter
 `(F)AILURE` | Filter modifier applies FAILURE `@status` filter
 `(C)ANCELLED` | Filter modifier applies CANCELLED `@status` filter
 `(U)NEXPECTED` | Filter modifier applies UNEXPECTED `@status` filter
@@ -107,9 +107,9 @@ Status Filter | Description
 `(S)UCCESS` | Operation ended successfully
 `(F)FAILED` | Operation execution failed
 `(C)CANCELLED` | Operation execution was cancelled
-`(P)ENDING` | Operation was set for exectuion, but he execution is stil pending
-`(U)NEXPECTED` | Operetion edend unexpectedly
-`STOPPIN(G)` | Operation is in process of stpping
+`(P)ENDING` | Operation was set for execution, but he execution is still pending
+`(U)NEXPECTED` | Operation ended unexpectedly
+`STOPPIN(G)` | Operation is in process of stopping
 `COMPLETED(CD)` | Operation was completed
 
 ## `@msg_type` - Message Types
