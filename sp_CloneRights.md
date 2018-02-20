@@ -11,7 +11,7 @@ Clones rights and/or group membership for specified database principals (user(s)
 ## Parameters
 
 Parameter | Data Type | Description
---- | --- | --- | ---
+--- | --- | ---
 `@user` | `nvarchar(max)` | Comma separated list of database principals to script the rights. Supports [wildcards](#wildcards)
 `@newUser` | `sysname` | New database principal to which copy rights. If `@newUser` is provided, `@user` must match exactly one database principal
 `@database` | `nvarchar(max)` | Comma separated list of databases to be iterated and permissions scripted. Supports [wildcards](#wildcards)
