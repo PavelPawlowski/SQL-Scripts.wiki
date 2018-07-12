@@ -73,8 +73,9 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `EXECUTED_PACKAGES (EP)` | Include information about executed packages per result in the overview list. (Slow-downs the retrieval)
 `SORT_PACKAGES(SP):ccc,ooo` | Sort Executed packages list, where the `ccc,ooo` is comma separated list of the sort order specifies. Only one specifier for column and one for order can be provided at a time. It is applied on both Executed packages list in the verbose mode as well as on the in-row packages in the overview list<br>**Allowed sort order specifiers (ccc):** <br> <table><tr><th>Specifier</th><th>Description</th></tr><tr><td>`S,START,START_TIME`</td><td>sort by start_time (default)</td></tr><tr><td>`E,END,END_TIME`</td><td>sort by end_time</td></tr><tr><td>`N,NAME `</td><td>sort by name</td></tr><tr><td>`D,DUR,DURATION`</td><td>sort by duration</td></tr><tr><td>`R,RES,RESULT`</td><td>sort by result</td></tr><tr><td>`RC,RES_CODE,RESULT_CODE`</td><td>sort by result_code</td></tr></table><br>**Allowed sort order specifiers (ooo):** <br> <table><tr><th>Specifier</th><th>Description</th></tr><tr><td>`A,ASC,ASCENDING`</td><td>sort ascending</td></tr><tr><td>`DESC,DESCENDING`</td><td>sort descending (default)</td></tr></table>
 `FILTER_PACKAGES(FP)` | Apply `@package` filter also on Executed Packages list in the verbose mode.
-`FILTER_PACKAGES_STATUS(FPS):sss` | Apply `@status` filter also on the Executed Packages List. `sss` is optional comma separated list of status filters. If provided then it overrides the `@status` parameter passed for the Executed Packages List. It is applied on both Executed Packages list in the verbose mode as well as on the in-row packages in the overview list.
+`EXECUTED_PACKAGES_RESULT(EPR):rrr` | Apply [Execution Result Filter](#execution-result-filters) on the Executed Packages List. `rrr` is comma separated list of [Execution Result Filter](#execution-result-filters). It is applied on both Executed Packages list in the verbose mode as well as on the in-row packages in the overview list.
 `EXECUTABLE_STATISTICS(ES):iiiii` | Include executable statistics in the details verbose output. `iiiii` specifies max number of rows. If not provided then default 1000 rows are returned. `iiiii <0` = All rows are returned and is the same as not including the `iiiii` part.
+`EXECUTABLE_STATISTICS_RESULT(ESR):rrr` | Apply [Execution Result Filter](#execution-result-filters) on the Executable Statistics list. `rrr` is a comma separated list of [Execution Result Filter](#execution-result-filters).
 `EXECUTION_MESSAGES(EM):iiiii` | Include event messages details in the overview list and in detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 `EXECUTION_DATA_STATISTICS(EDS):iiiii` | Include Execution Data Statistics in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
 `EXECUTION_COMPONENT_PHASES(ECP):iiiii` | Include Execution Component Phases in the detailed verbose output. `iiiii` specifies max number of rows. If not provided then default 100 for overview and 1000 for details is used. For `iiiii < 0` = All rows are returned.
@@ -229,6 +230,17 @@ Used only for detailed results filtering in VERBOSE mode.
 Comma separated list of filters which are applied on field `destination_component_name` for the `execution_data_statistics` result set.
 
 Supports [LIKE filters](#like-filters). Default NULL means filter is not applied..
+
+## Execution Result Filters
+Execution result filters are filters which can be applied ont he execution lists providing execution results. Available filters are:
+
+Filter       | Description
+------------ | -----------
+`(R)UNNING`  | Filter for Running result
+`(S)UCCESS`  | Filter for Success result
+`(F)AILURE`  | Filter for Failure result
+`COMPLETION(CD)` | Filetr for Completion result
+`(C)ancelled`     | Filter for Cancelled result
 
 ## LIKE Filters
 
