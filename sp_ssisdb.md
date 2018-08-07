@@ -61,15 +61,16 @@ Date/Time <br>`hh:MM[:ss]`<br>`yyyy-mm-dd[Thh:MM[:ss]]` | If provided then execu
 `AGENT_REFERENCES (AGR)` | Include information about Agent Jobs referencing the packages (Slow-downs the retrieval). Runs in caller context. Caller must have permissions to msdb.
 `AGENT_JOB (AGT)` | If available, Retrieve information about agent Job which started the execution. (Slow-down the retrieval). Runs in caller context. Caller must have permissions to msdb.
 `(V)ERBOSE:iiiiii` | Used to pass execution ID for which detailed overview should be provided. it has priority over the overview ranges. In case multiple integer numbers are provided, it produces verbose information for the maximum integer provided. If verbose is specified without any integer number, then verbose information is provided for the last operation.
-`(R)UNNING` | Filter Modifier applies RUNNING `@status` filter
-`(S)UCCESS` | Filter Modifier applies SUCCESS `@status` filter
-`(F)AILURE` | Filter modifier applies FAILURE `@status` filter
-`(C)ANCELLED` | Filter modifier applies CANCELLED `@status` filter
-`(U)NEXPECTED` | Filter modifier applies UNEXPECTED `@status` filter
-`CREATED(TD)` | Filter modifier applies CREATED `@status` filter
-`(P)ENDING` | Filter modifier applies PENDING `@status` filter
-`STOPPIN(G)` | Filter modifier applies STOPPING `@status` filter
-`COMPLETED (CD)` | Filter modifier applies COMPLETED `@status` filter
+`PACKAGE_EXECUTION_STATUS(PES):sss` | Package Execution Status Filter. `sss` is Comma separated list of the [`@status`](#status---execution-statuses) filters. For details see the @status filter below. It overrides the filters passed in the [`@status`](#status---execution-statuses) parameter as well as the inline status filter Modifiers below.
+`(R)UNNING` | Filter Modifier applies RUNNING [`@status`](#status---execution-statuses) [`@status`](#status---execution-statuses) filter
+`(S)UCCESS` | Filter Modifier applies SUCCESS [`@status`](#status---execution-statuses) [`@status`](#status---execution-statuses) filter
+`(F)AILURE` | Filter modifier applies FAILURE [`@status`](#status---execution-statuses) [`@status`](#status---execution-statuses) filter
+`(C)ANCELLED` | Filter modifier applies CANCELLED [`@status`](#status---execution-statuses) filter
+`(U)NEXPECTED` | Filter modifier applies UNEXPECTED [`@status`](#status---execution-statuses)  filter
+`CREATED(TD)` | Filter modifier applies CREATED [`@status`](#status---execution-statuses) filter
+`(P)ENDING` | Filter modifier applies PENDING [`@status`](#status---execution-statuses) filter
+`STOPPIN(G)` | Filter modifier applies STOPPING [`@status`](#status---execution-statuses) filter
+`COMPLETED (CD)` | Filter modifier applies COMPLETED [`@status`](#status---execution-statuses) filter
 `EXECUTED_PACKAGES (EP)` | Include information about executed packages per result in the overview list. (Slow-downs the retrieval)
 `SORT_PACKAGES(SP):ccc,ooo` | Sort Executed packages list, where the `ccc,ooo` is comma separated list of the sort order specifies. Only one specifier for column and one for order can be provided at a time. It is applied on both Executed packages list in the verbose mode as well as on the in-row packages in the overview list<br>**Allowed sort order specifiers (ccc):** <br> <table><tr><th>Specifier</th><th>Description</th></tr><tr><td>`S,START,START_TIME`</td><td>sort by start_time (default)</td></tr><tr><td>`E,END,END_TIME`</td><td>sort by end_time</td></tr><tr><td>`N,NAME `</td><td>sort by name</td></tr><tr><td>`D,DUR,DURATION`</td><td>sort by duration</td></tr><tr><td>`R,RES,RESULT`</td><td>sort by result</td></tr><tr><td>`RC,RES_CODE,RESULT_CODE`</td><td>sort by result_code</td></tr></table><br>**Allowed sort order specifiers (ooo):** <br> <table><tr><th>Specifier</th><th>Description</th></tr><tr><td>`A,ASC,ASCENDING`</td><td>sort ascending</td></tr><tr><td>`DESC,DESCENDING`</td><td>sort descending (default)</td></tr></table>
 `FILTER_PACKAGES(FP)` | Apply `@package` filter also on Executed Packages list in the verbose mode.
