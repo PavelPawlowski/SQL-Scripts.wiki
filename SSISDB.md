@@ -40,3 +40,11 @@ Mapping is done on parameter and variable name as well as data type.
 ## [sp_SSISResetConfiguration](sp_SSISResetConfiguration)
 
 Stored procedure allows easy reset of Project/Object/Parameter configuration values.
+
+## [sp_ssisstat](sp_ssisstat)
+
+Stored procedure to provide general statistics about SSIS packages execution
+
+## [usp_cleanup_server_retention_window](usp_cleanup_server_retention_window)
+
+Stored procedure to help cleanup SSIS logs during maintenance wihtout locking and escessive load on SSISDB and SSISDB transaction log.
