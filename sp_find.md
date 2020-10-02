@@ -17,6 +17,8 @@ Parameter | Data Type | Def. Value | Description
 `@databaseName` | `nvarchar(max)` | `NULL` |  Comma separated list of databases to search. NULL means current database.<br>Supports [wildcards](#wildcards).
 `@searchInDefinition` | `bit` | `1` | Specifies whether to search in object definitions. If disabled, then only object names are being searched
 `@caseSensitive` | `bit` | `0` | Specifies whether a Case Sensitive search should be done
+`@outputTableName` | `nvarchar(128) | `NULL` | Name of output table to which the find results should be inserted
+`@outputResults` | `bit` | `NULL` | Specifies whether results should be returned to caller.<br><br>Default `NULL` means search results are returned to caller if the `@outputTableName` is not provided. In case `@outputTableName` is provided then results are inserted into output table, but not returned to caller. This can be overriden by passing `1`.
 
 To search through system objects, the system object types has to be explicitly specified in the `@objectTypes` parameter
 
@@ -136,7 +138,7 @@ Entries prefixed with `[-]` (minus) symbol are excluded form results and have pr
 ## Table schema to hold results
 
 ```SQL
-CREATE TABLE #Results(
+CREATE TABLE #SearchResults(
      [DatabaseName]          nvarchar(128)   NULL       -- Database name of the match. In case of server scoped objects NULL
     ,[MatchIn]               varchar(10)     NOT NULL   -- Specifies whethe match was in NAME or in definition
     ,[ObjectType]            nvarchar(66)    NOT NULL   -- Type of object found
