@@ -19,6 +19,7 @@
   * [sp_ScheduleStatus](sp_ScheduleStatus)
 * [Tables Management](TablesManagement)
   * [Partitioning](Partitioning)
+    * [sp_tblCleanupRetentionWindow](sp_tblCleanupRetentionWindow)
     * [sp_tblCreatePartitionFunction](sp_tblCreatePartitionFunction)
     * [sp_HelpPartitionFunction](sp_HelpPartitionFunction)
     * [sp_HelpPartitionScheme](sp_HelpPartitionScheme)
