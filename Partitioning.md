@@ -2,6 +2,8 @@
  
 Contains stored procedure for managing partitioned tables.
 
+## [sp_tblCleanupRetentionWindow](sp_tblCleanupRetentionWindow)
+Drops all partitions prior a retention window
 ## [sp_tblCreatePartitionFunction](sp_tblCreatePartitionFunction)
 
 Generates Partition function for specified ranges in specified format.
