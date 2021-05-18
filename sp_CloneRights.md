@@ -17,6 +17,7 @@ Parameter | Data Type | Description
 `@database` | `nvarchar(max)` | Comma separated list of databases to be iterated and permissions scripted. Supports [wildcards](#wildcards)
 [`@scriptClass`](#scriptclass) | `nvarchar(max)` | <ul><li>Comma separated list of permission classes to script.</li><li>`NULL` = ALL (`NULL` does not include `MS_SHIPPED`, `SYSTEM_TABLE` and `EXTENDED_STORED_PROCEDURE`).</li> <li>Supports [wildcards](#wildcards) </li><li>`%` = All classes (including `MS_SHIPPED`, `SYSTEM_TABLE` and `EXTENDED_STORED_PROCEDURE`)</li></ul>
 `@printOnly` | `bit` | <ul><li>`1` = (Default) script is printed on screen</li><li>`0` = script is directly executed.</li><li>When `@newPrincipal` is not provided then it is always `1`</li></ul>
+`@noInfoMsg` | `bint` | When `1` then in the final output scripts in generates only the commands for granting permissions and no additional "PRINT" commands providing feedback about granted permissions. <br>Default `0`.
 
 ### `@ScriptClass`
 
