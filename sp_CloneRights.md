@@ -115,3 +115,10 @@ sp_CloneRights
     @principal = '%,-Test'
     ,@database = 'Test%'
 ```
+
+**Clone permissions for all users in current database for all schema scoped objects except CLR objects:**
+```sql
+sp_CloneRights 
+    @principal = '%'
+    ,@scriptClass = 'OBJECT,-%CLR%'
+```
