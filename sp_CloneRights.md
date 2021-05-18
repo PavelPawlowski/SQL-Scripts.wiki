@@ -12,16 +12,17 @@ Clones rights and/or group membership for specified database principals (user(s)
 
 Parameter | Data Type | Description
 --- | --- | ---
-`@user` | `nvarchar(max)` | Comma separated list of database principals to script the rights. Supports [wildcards](#wildcards)
-`@newUser` | `sysname` | New database principal to which copy rights. If `@newUser` is provided, `@user` must match exactly one database principal
+`@principal` | `nvarchar(max)` | Comma separated list of database principals to script the rights. Supports [wildcards](#wildcards)
+`@newPrincipal` | `sysname` | New database principal to which copy rights.
 `@database` | `nvarchar(max)` | Comma separated list of databases to be iterated and permissions scripted. Supports [wildcards](#wildcards)
-[`@scriptClass`](#scriptclass) | `nvarchar(max)` | Comma separated list of permission classes to script. Default `NULL` = ALL
-`@printOnly` | `bit` | <ul><li>`1` = (Default) script is printed on screen</li><li>`0` = script is printed on screen as well as executed.</li><li>`NULL` = script is only executed and not printed</li><li>When `@newUser` is not provided then it is always `1`</li></ul>
+[`@scriptClass`](#scriptclass) | `nvarchar(max)` | <ul><li>Comma separated list of permission classes to script.</li><li>`NULL` = ALL (`NULL` does not include `MS_SHIPPED`, `SYSTEM_TABLE` and `EXTENDED_STORED_PROCEDURE`).</li> <li>Supports [wildcards](#wildcards) </li><li>`%` = All classes (including `MS_SHIPPED`, `SYSTEM_TABLE` and `EXTENDED_STORED_PROCEDURE`)</li></ul>
+`@printOnly` | `bit` | <ul><li>`1` = (Default) script is printed on screen</li><li>`0` = script is directly executed.</li><li>When `@newPrincipal` is not provided then it is always `1`</li></ul>
 
 ### `@ScriptClass`
 
 Script Class | Description
 --- | ---
+`MS_SHIPPED`                          | Scripts permissions on MS_Shipped objects. Must be explicitly specified.
 `ROLES_MEMBERSHIP                   ` | Scripts roles membership
 `DATABASE                           ` | Scripts permissions on Database
 `SCHEMA                             ` | Scripts permissions on all schemas
@@ -78,3 +79,39 @@ Script Class | Description
 Wildcards are standard wildcards `[%]` and `[_]` for the LIKE statement
 
 Entries prefixed with `[-]` (minus) symbol are excluded form results and have priority over the non excluding.
+
+## Samples
+
+**Clone permissions for all database principals in current database:**
+```sql
+sp_CloneRights 
+    @principal = '%'
+```
+
+**Clone permissions for all database principals in all databases:**
+```sql
+sp_CloneRights 
+    @principal = '%'
+    ,@database = '%'
+```
+
+**Clone permissions for all database principals starting with User... in current databse:**
+```sql
+sp_CloneRights 
+    @principal = 'User%'
+```
+
+**Clone permissions from [UserA] to [UserB] in all databases starting with "Test":**
+```sql
+sp_CloneRights 
+    @principal = 'UserA'
+    ,@newPrincipal = 'UserB'
+    ,@database = 'Test%'
+```
+
+**Clone permissions from [UserA] to [UserB] in all databases starting with "Test":**
+```sql
+sp_CloneRights 
+    @principal = '%,-Test'
+    ,@database = 'Test%'
+```
