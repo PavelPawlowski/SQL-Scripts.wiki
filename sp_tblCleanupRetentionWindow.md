@@ -10,7 +10,7 @@ If the `@retentionWindow` is part of second and higher partitions, it  scans for
 
 Each partition prior the partition containing the `@retentionWindow` value in each table using the `@pfName` partition function is then TRUNCATED.
 
-Afte the truncation the procedure merges all the partition prior the partition containing the `@retentionWindow` value to the first (leftmost) partition.
+After the truncation the procedure merges all the partition prior the partition containing the `@retentionWindow` value to the first (leftmost) partition.
 
 It keeps always the first left most partition empty
 
@@ -31,8 +31,8 @@ Parameter | Data Type | Default | Description
 
 ## Samples
 
-Cleanup all tables associated with the `pf_partitionbyDate` partition function.
-Cleanup and merge all partitions prior partition containing value of `@retentionWindow = '2021-05-01''
+Cleanup all tables associated with the `pf_partitionByDate` partition function.
+Cleanup and merge all partitions prior partition containing value of `@retentionWindow = '2021-05-01'`.
 `pf_partitionByDate` is using `date` data type
 
 ```sql
